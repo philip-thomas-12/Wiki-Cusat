@@ -65,7 +65,8 @@ function App() {
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/profile/:id" element={<ProfilePage />} />
       <Route path="/institution/:id" element={<InstitutionDetail />} />
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      {/* Guests land on the map: a demo should not start with a signup form. */}
+      <Route path="/" element={<Navigate to="/map" replace />} />
     </Routes>
   );
 }

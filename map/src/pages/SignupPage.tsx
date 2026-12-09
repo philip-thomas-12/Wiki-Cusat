@@ -4,6 +4,12 @@ import { useNavigate, Link } from 'react-router-dom';
 import { User, Mail, Lock, Linkedin, Github, UserPlus, ArrowLeft, GraduationCap, School, FlaskConical, Globe, Calendar, ArrowRight } from 'lucide-react';
 import './Auth.css';
 
+// Dev: '/api' plus the Vite proxy (/api/auth -> http://127.0.0.1:8000/auth).
+// Hosted: set VITE_CHAT_API_URL to the deployed chat API origin.
+const CHAT_API = import.meta.env.VITE_CHAT_API_URL
+    ? String(import.meta.env.VITE_CHAT_API_URL).replace(/\/$/, '')
+    : '/api';
+
 type Role = 'student' | 'teacher' | 'alumnus' | 'outsider';
 
 export const SignupPage: React.FC = () => {
@@ -55,7 +61,7 @@ export const SignupPage: React.FC = () => {
                 github_url: formData.github
             };
             
-            await axios.post('http://localhost:8000/auth/signup', payload);
+            await axios.post(`${CHAT_API}/auth/signup`, payload);
             
             setSuccess(true);
             setTimeout(() => {

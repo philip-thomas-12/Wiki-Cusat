@@ -4,6 +4,11 @@ import { Mail, Lock, LogIn, ArrowRight } from 'lucide-react';
 import { supabase, SUPABASE_SETUP_HINT } from '../lib/supabase';
 import './Auth.css';
 
+// One shared demo account, so an interviewer can see a filled profile without
+// creating anything. Change or delete it in Supabase > Authentication > Users.
+const DEMO_EMAIL = 'demo.wikicusat@gmail.com';
+const DEMO_PASSWORD = 'DemoCusat2026';
+
 export const LoginPage: React.FC = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -41,6 +46,20 @@ export const LoginPage: React.FC = () => {
         } finally {
             setLoading(false);
         }
+    };
+
+    // Guest entry: no account and no session. Map, chat and forum fall back to
+    // "Guest" / "Campus User", so they work for a quick demo.
+    const enterGuest = () => {
+        localStorage.setItem('wiki_user_name', 'Guest');
+        localStorage.removeItem('wiki_user_id');
+        navigate('/map');
+    };
+
+    const fillDemoAccount = () => {
+        setEmail(DEMO_EMAIL);
+        setPassword(DEMO_PASSWORD);
+        setError(null);
     };
 
     return (
@@ -92,6 +111,24 @@ export const LoginPage: React.FC = () => {
                         {loading ? 'Signing In...' : 'Sign In'} <LogIn size={18} />
                     </button>
                 </form>
+
+                <button
+                    type="button"
+                    className="btn btn-ghost auth-submit"
+                    style={{ marginTop: '0.75rem' }}
+                    onClick={enterGuest}
+                >
+                    Continue as guest (demo) <ArrowRight size={18} />
+                </button>
+
+                <button
+                    type="button"
+                    className="auth-link"
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', marginTop: '0.5rem', fontSize: '0.85rem' }}
+                    onClick={fillDemoAccount}
+                >
+                    Fill demo account ({DEMO_EMAIL})
+                </button>
 
                 <div className="auth-footer">
                     <p>Don't have an account? <Link to="/signup" className="auth-link">Create one for free <ArrowRight size={14} /></Link></p>
