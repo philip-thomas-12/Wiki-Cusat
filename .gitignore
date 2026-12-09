@@ -1,0 +1,48 @@
+# Node modules
+**/node_modules/
+
+# Python virtualenvs
+**/.venv/
+**/venv/
+
+# Databases and uploads
+**/forum.db
+**/uploads/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+chroma_db/
+processed_data/
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Data and large files
+*.pdf
+Wiki-Cusat/chatbot/data/
+
+# Local embedding model cache
+**/.cache/

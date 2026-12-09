@@ -1,0 +1,42 @@
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.main-content-area {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-content {
+    flex: 1;
+    margin-left: 250px;
+    /* Width of sidebar */
+    overflow-y: auto;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.main-content-area.with-sidebar {
+    padding-left: 250px;
+}
+
+.main-content-area.with-sidebar .sidebar {
+    top: 0;
+}
+
+@media (max-width: 900px) {
+    .main-content-area.with-sidebar {
+        padding-left: 0;
+    }
+
+    .main-content-area.with-sidebar .sidebar {
+        display: none;
+    }
+}

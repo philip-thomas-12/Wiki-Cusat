@@ -1,0 +1,226 @@
+.navbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    background: rgba(10, 10, 10, 0.7);
+    /* Deep dark glass */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    /* Subtle bottom border instead of full solid */
+    position: absolute;
+    /* Float over map */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    /* Ensure high z-index » Leaflet map normally dominates */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar-left,
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.brand-text {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--text-pure);
+}
+
+.text-primary {
+    color: var(--color-brand-primary);
+    /* Optional: make 'CUSAT' glow slightly */
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.navbar-center {
+    flex: 1;
+    max-width: 600px;
+    margin: 0 2rem;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    padding: 0.75rem 1.25rem;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.search-bar:focus-within {
+    border-color: var(--color-brand-secondary);
+    background-color: var(--bg-surface-3);
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2), var(--glow-secondary);
+    transform: translateY(-1px);
+}
+
+.search-icon {
+    color: var(--text-secondary);
+    margin-right: 0.75rem;
+    transition: color var(--transition-fast);
+}
+
+.search-bar:focus-within .search-icon {
+    color: var(--color-brand-secondary);
+}
+
+.search-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-pure);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    outline: none;
+}
+
+.search-bar input::placeholder {
+    color: var(--text-muted);
+}
+
+.icon-btn {
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    color: var(--text-pure);
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.notification-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 10px var(--color-accent);
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 2px solid var(--bg-surface-1);
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+    box-shadow: var(--glow-primary);
+}
+
+/* Autocomplete Dropdown Styles */
+.search-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    /* Just below search bar */
+    left: 0;
+    right: 0;
+    max-height: 400px;
+    overflow-y: auto;
+    background: rgba(15, 15, 15, 0.95);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    padding: 0.5rem;
+    animation: fadeUp 0.2s ease-out forwards;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.search-result-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.result-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.result-name {
+    color: var(--text-pure);
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.1rem;
+}
+
+.result-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* User Profile Enhancements */
+.user-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    padding: 2px 2px 2px 12px;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.user-profile-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.user-name-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.user-profile-link:hover .user-name-label {
+    color: var(--text-pure);
+}
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none;
+    }
+
+    .user-name-label {
+        display: none;
+    }
+}

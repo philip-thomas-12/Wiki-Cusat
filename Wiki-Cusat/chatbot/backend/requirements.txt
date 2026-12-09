@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pypdf
+chromadb
+google-genai
+python-dotenv
+pydantic
+pydantic[email]
+langchain-text-splitters
+email-validator
+sentence-transformers
+supabase
+python-multipart

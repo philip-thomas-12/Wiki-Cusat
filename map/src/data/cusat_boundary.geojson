@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CUSAT Thrikkakara Campus",
+        "source": "Approximate campus envelope drawn for orientation and point-in-polygon checks; not a cadastral boundary."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.315, 10.053],
+            [76.333, 10.050],
+            [76.335, 10.035],
+            [76.326, 10.032],
+            [76.312, 10.036],
+            [76.315, 10.053]
+          ]
+        ]
+      }
+    }
+  ]
+}
